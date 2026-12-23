@@ -1,0 +1,20 @@
+class Category {
+  final String id;
+  final String name;
+  final String imageUrl;
+  final String description;
+
+  const Category({
+    required this.id,
+    required this.name,
+    required this.imageUrl,
+    required this.description,
+  });
+
+  factory Category.fromJson(Map<String, dynamic> json) => Category(
+    id: json['idCategory'] as String,
+    name: json['strCategory'] as String,
+    imageUrl: json['strCategoryThumb'] as String? ?? '',
+    description: (json['strCategoryDescription'] as String? ?? '').trim(),
+  );
+}
