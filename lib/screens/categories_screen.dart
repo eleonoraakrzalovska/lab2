@@ -49,6 +49,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
             onChanged: (value) =>
                 setState(() => _query = value.trim().toLowerCase()),
           ),
+          RandomRecipeBanner(api: widget.api),
           Expanded(
             child: FutureBuilder<List<Category>>(
               future: _categories,

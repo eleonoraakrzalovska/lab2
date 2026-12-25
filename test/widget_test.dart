@@ -6,6 +6,7 @@ import 'package:http/testing.dart';
 import 'package:lab2/main.dart';
 import 'package:lab2/services/meal_api_service.dart';
 import 'package:lab2/widgets/meal_card.dart';
+import 'package:lab2/widgets/random_recipe_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 Map<String, dynamic> meal(String id, String name, {String? category}) => {
@@ -135,6 +136,15 @@ void main() {
     expect(requests.last, startsWith('random.php'));
     expect(find.text('Random Dish', skipOffstage: false), findsOneWidget);
     expect(find.text('Watch on YouTube', skipOffstage: false), findsNothing);
+  });
+
+  testWidgets('random recipe from the home banner', (tester) async {
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(RandomRecipeBanner));
+    await tester.pumpAndSettle();
+    expect(requests.last, startsWith('random.php'));
+    expect(find.text('Random Dish', skipOffstage: false), findsOneWidget);
   });
 
   testWidgets('retries after an error', (tester) async {
